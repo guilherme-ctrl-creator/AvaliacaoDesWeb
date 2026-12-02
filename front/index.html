@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de estoque</title>
+    <link rel="stylesheet" href="styles/estilo.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Gestão de estoque</h1>
+            <p>Registre entradas e saídas, acompanhe os saldos e mantenha o histórico de movimentações.</p>
+        </header>
+       
+        <section id="cadastro">
+            <h2>Registrar movimentação</h2>
+
+            <div class="fields">
+                <label class="field">
+                    <span>ID do produto:</span>
+                    <input type="text" id="id" placeholder="Ex: 007" autocomplete="off" required>
+                </label>
+                
+                <label class="field">
+                    <span>Produto:</span>
+                    <input type="text" id="produto" placeholder="Nome do produto" autocomplete="off" required>
+                </label>
+
+                <label class="field">
+                    <span>Tipo de movimentação:</span>
+                    <select id="tipo">
+                        <option value="Entrada">Entrada</option>
+                        <option value="Saída">Saída</option>
+                    </select> 
+                </label>
+
+                <label class="field">
+                    <span>Quantidade:</span>
+                    <input type="number" id="quantidade" placeholder="Ex: 10" min="1" step="1" required>
+                </label>
+
+                <label class="field">
+                    <span>Responsável:</span>
+                    <input type="text" id="responsavel" placeholder="Nome" autocomplete="off" required>
+                </label>
+            </div>
+
+            <div class="action">
+                <button type="button" onclick="criar()" class="primary">Registrar</button>
+                <button type="button" onclick="buscarTodos()" class="secondary">Buscar Todos</button>
+                <button type="button" onclick="alterar()" class="secondary">Alterar</button>
+                <button type="button" onclick="deletar()" class="danger">Deletar</button>
+            </div>
+
+            <input type="hidden" id="idMovimentacao">
+            <p class="feedback" id="movimentacaoSelecionada"></p>
+            <p class="feedback" id="resultado"></p>
+        </section>
+
+        <section class="cadastrado">
+            <h2>Lista de movimentações</h2>
+            <ul id="listaProdutos"></ul>
+        </section>
+
+        <section class="cadastrado">
+            <h2>Saldo atual em estoque</h2>
+            <ul id="estoqueProdutos"></ul>
+        </section>
+    </main>
+
+    <script src="scripts/index.js"></script>
+</body>
+</html>
